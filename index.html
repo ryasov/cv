@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме | Антон Рясов</title>
+    <meta name="author" content="Антон Рясов">
+    
+    <!-- Иконки -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Библиотека для экспорта в PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <style>
+        :root {
+            --bg-color: #0d0d12;
+            --container-bg: rgba(13, 13, 18, 0.75);
+            --sidebar-bg: rgba(255, 255, 255, 0.03);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-primary: #ECECF1;
+            --text-secondary: #A0AEC0;
+            --accent-purple: #8A2BE2;
+            --accent-cyan: #00F2FE;
+            --accent-pink: #FF00A8;
+            --accent-orange: #FF7700;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            padding: 50px 20px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: -50%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 20%, var(--accent-purple), transparent 30%),
+                radial-gradient(circle at 80% 30%, var(--accent-cyan), transparent 30%),
+                radial-gradient(circle at 50% 80%, var(--accent-pink), transparent 30%);
+            opacity: 0.3;
+            filter: blur(100px);
+            animation: background-pan 30s infinite alternate ease-in-out;
+        }
+
+        @keyframes background-pan {
+            to { transform: translate(20%, -20%) scale(1.2); }
+        }
+
+        .resume-container {
+            display: flex;
+            max-width: 1200px;
+            min-height: 100vh;
+            margin: 0 auto;
+            border-radius: 24px;
+            border: 1px solid var(--border-color);
+            background-color: var(--container-bg);
+            backdrop-filter: blur(20px);
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .sidebar {
+            width: 38%;
+            background-color: var(--sidebar-bg);
+            padding: 50px 40px;
+            border-right: 1px solid var(--border-color);
+        }
+
+        .main-content {
+            width: 62%;
+            padding: 50px 40px;
+        }
+
+        .header {
+            text-align: left;
+            margin-bottom: 40px;
+        }
+        
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .header .title {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--accent-cyan);
+            margin-top: 10px;
+        }
+
+        .sidebar-section {
+            margin-bottom: 40px;
+        }
+
+        .sidebar-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .contact-list, .skills-list, .ecosystem-list {
+            list-style: none;
+        }
+
+        .contact-list li, .ecosystem-list li {
+            margin-bottom: 15px;
+        }
+
+        .contact-list a, .ecosystem-list a {
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-list a:hover, .ecosystem-list a:hover {
+            color: var(--accent-cyan);
+        }
+        
+        .ecosystem-list a:hover {
+            color: var(--accent-orange);
+        }
+        
+        .ecosystem-list a {
+            font-weight: 600;
+        }
+        .ecosystem-list i {
+            color: var(--accent-orange) !important;
+        }
+
+        .contact-list i {
+            width: 20px;
+            text-align: center;
+            color: var(--accent-purple);
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-tag {
+            background-color: rgba(138, 43, 226, 0.1);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            color: var(--accent-purple);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .ecosystem-section {
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: rgba(0,0,0,0.2);
+        }
+        
+        .pdf-note {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            text-align: center;
+        }
+        .pdf-note i {
+            color: var(--accent-orange);
+        }
+
+        .download-btn-wrapper {
+            margin-top: -20px;
+            margin-bottom: 40px;
+        }
+        .download-btn {
+            display: flex;
+            width: 100%;
+            justify-content: center;
+            font-weight: 600;
+            padding: 12px 20px;
+            border: 1px solid var(--accent-orange);
+            color: var(--accent-orange);
+            background: rgba(var(--accent-orange-rgb), 0.1);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .download-btn:hover {
+            background: var(--accent-orange);
+            color: white;
+            box-shadow: 0 0 20px rgba(var(--accent-orange-rgb), 0.5);
+        }
+        
+        .main-section {
+            margin-bottom: 40px;
+        }
+        .main-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-purple);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-summary {
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        .experience-item {
+            margin-bottom: 30px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--border-color);
+            transition: border-color 0.3s ease;
+        }
+
+        .experience-item:hover {
+            border-left-color: var(--accent-purple);
+        }
+        
+        .job-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        
+        .job-meta {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .job-duties {
+            list-style: none;
+        }
+        
+        .job-duties li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 10px;
+        }
+        
+        .job-duties li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+        
+        .key-projects-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .project-card {
+            padding: 25px;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            background-color: rgba(255, 255, 255, 0.02);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 200%; padding-top: 200%;
+            background: radial-gradient(circle, var(--neon-soft) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            filter: blur(50px);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.1);
+        }
+
+        .project-card:hover::before {
+            opacity: 0.5;
+        }
+        
+        .project-card .icon {
+            font-size: 1.8rem;
+            color: var(--accent-cyan);
+            margin-bottom: 15px;
+        }
+        .project-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        .project-card ul {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            list-style-position: inside;
+            padding-left: 0;
+            list-style: none;
+        }
+        .project-card li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 5px;
+        }
+        .project-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-cyan);
+        }
+        .project-card li strong {
+            color: var(--text-primary);
+        }
+
+        @media print {
+            @page { size: A4; margin: 0; }
+            body { background: #fff; color: #000 !important; padding: 0; -webkit-print-color-adjust: exact; color-adjust: exact; }
+            body::before { display: none; }
+            .resume-container { display: flex; box-shadow: none; min-height: 297mm; border-radius: 0; border: none; }
+            .sidebar { background-color: var(--sidebar-bg) !important; color: #000 !important; }
+            .main-content { background-color: var(--container-bg) !important; }
+            .main-content, .sidebar { padding: 2cm 1.5cm; }
+            h1, h2, h3, h4, p, li, span, a, i { color: var(--text-primary) !important; }
+            .title { color: var(--accent-cyan) !important; }
+            .sidebar-title { color: var(--text-secondary) !important; border-color: var(--border-color) !important;}
+            a { text-decoration: none; }
+            i { }
+            .ecosystem-list i { color: var(--accent-orange) !important; }
+            .skill-tag {
+                background-color: rgba(138, 43, 226, 0.1) !important;
+                border: 1px solid rgba(138, 43, 226, 0.3) !important;
+                color: var(--accent-purple) !important;
+            }
+            .job-duties li::before, .project-card li::before { color: var(--accent-cyan) !important; }
+            .experience-item, .ecosystem-section, .project-card { border-color: var(--border-color) !important; box-shadow: none !important; }
+            .project-card { background: rgba(255, 255, 255, 0.02) !important; }
+            .download-btn-wrapper, .pdf-note { display: none; }
+        }
+        @media (max-width: 1100px) {
+            .resume-container { flex-direction: column; }
+            .sidebar, .main-content { width: 100%; }
+        }
+        @media (max-width: 768px) {
+            body { padding: 20px 10px; }
+            .sidebar, .main-content { padding: 30px 20px; }
+            .key-projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container" id="resume-to-export">
+        <aside class="sidebar">
+            <header class="header">
+                <h1>Антон Рясов</h1>
+                <p class="title">Data-driven Маркетолог & Бренд-стратег</p>
+            </header>
+            
+            <div class="download-btn-wrapper">
+                <button id="download-pdf-btn" class="download-btn"><i class="fa-solid fa-download"></i> Скачать PDF</button>
+            </div>
+
+            <section class="sidebar-section">
+                <h2 class="sidebar-title">Контакты</h2>
+                <ul class="contact-list">
+                    <li><a href="mailto:anton.ryasov@outlook.com"><i class="fa-solid fa-envelope"></i>anton.ryasov@outlook.com</a></li>
+                    <li><a href="tel:+79035582231"><i class="fa-solid fa-phone"></i>+7 (903) 558-22-31</a></li>
+                    <li><a href="https://t.me/ryasov" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i>@ryasov</a></li>
+                    <li><a href="https://www.linkedin.com/in/anton-ryasov-01a613271/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i>anton-ryasov</a></li>
+                </ul>
+            </section>
+            
+            <section class="sidebar-section ecosystem-section">
+                <h2 class="sidebar-title">Моя цифровая экосистема</h2>
+                <p class="pdf-note" style="margin-bottom: 20px;"><i class="fa-solid fa-lightbulb"></i> Это интерактивная версия. Все ссылки ниже кликабельны.</p>
+                <ul class="ecosystem-list">
+                    <li><a href="https://ryasov777.github.io/portfolio2/" target="_blank" rel="noopener"><i class="fa-solid fa-layer-group"></i>Портфолио</a></li>
+                    <li><a href="https://ryasov777.github.io/services/" target="_blank" rel="noopener"><i class="fa-solid fa-list-check"></i>Услуги и цены</a></li>
+                    <li><a href="https://ryasov777.github.io/analyzer/" target="_blank" rel="noopener"><i class="fa-solid fa-calculator"></i>Интерактивные инструменты</a></li>
+                    <li><a href="https://t.me/tms_ryasov" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i>Telegram-канал</a></li>
+                </ul>
+            </section>
+
+            <section class="sidebar-section">
+                <h2 class="sidebar-title">Ключевые навыки</h2>
+                <div class="skills-list">
+                    <span class="skill-tag">Бренд-стратегия</span>
+                    <span class="skill-tag">Go-to-Market (GTM)</span>
+                    <span class="skill-tag">Маркетинговая аналитика</span>
+                    <span class="skill-tag">Продуктовый маркетинг</span>
+                    <span class="skill-tag">ABC/XYZ-анализ</span>
+                    <span class="skill-tag">Python (Pandas)</span>
+                    <span class="skill-tag">Power BI</span>
+                    <span class="skill-tag">PR & Influence</span>
+                    <span class="skill-tag">E-commerce</span>
+                    <span class="skill-tag">Проектный менеджмент</span>
+                </div>
+            </section>
+            
+             <section class="sidebar-section">
+                <h2 class="sidebar-title">Образование</h2>
+                <p><strong>Российский Экономический Университет им. Г.В. Плеханова</strong><br>
+                Факультет Гостинично-ресторанной, туристической и спортивной индустрии</p>
+            </section>
+            
+            <section class="sidebar-section">
+                <h2 class="sidebar-title">Языки</h2>
+                <p><strong>Русский</strong> — Родной<br><strong>Английский</strong> — B2 (Upper-Intermediate)</p>
+            </section>
+        </aside>
+
+        <section class="main-content">
+            <div class="main-section">
+                <h2 class="main-title"><i class="fa-solid fa-user"></i>Профиль</h2>
+                <p class="profile-summary">
+                    Data-driven маркетолог и бренд-стратег с 8-летним опытом в сегментах FMCG, Fashion и Hospitality. Специализируюсь на превращении сложных данных в элегантные и эффективные маркетинговые решения, которые приносят измеримый бизнес-результат. Разрабатываю GTM-стратегии, управляю кросс-канальными коммуникациями и создаю интерактивные аналитические инструменты для принятия взвешенных решений.
+                </p>
+            </div>
+            
+            <div class="main-section">
+                <h2 class="main-title"><i class="fa-solid fa-star"></i>Ключевые проекты и достижения</h2>
+                <div class="key-projects-grid">
+                    <div class="project-card">
+                        <div class="icon"><i class="fa-solid fa-trophy"></i></div>
+                        <h4>Accor Hotels</h4>
+                        <ul>
+                            <li>Управление маркетингом кластера (3 бренда).</li>
+                            <li>Достиг <strong>#1 места</strong> в регионе EMEA по итогам аудита Accor (92%).</li>
+                            <li>Рост онлайн-бронирований на <strong>+30%</strong> за счет SEO и CRM.</li>
+                        </ul>
+                    </div>
+                    <div class="project-card">
+                        <div class="icon"><i class="fa-brands fa-python"></i></div>
+                        <h4>Kinza (FMCG)</h4>
+                        <ul>
+                            <li>Разработка GTM-стратегии для нового бренда.</li>
+                            <li>Спрогнозировал спрос с помощью <strong>Python</strong>, сократив избыточные поставки на <strong>18%</strong>.</li>
+                            <li>Охват инфлюенсер-кампании: <strong>4.25 млн</strong>.</li>
+                        </ul>
+                    </div>
+                    <div class="project-card">
+                        <div class="icon"><i class="fa-solid fa-music"></i></div>
+                        <h4>ibis Music</h4>
+                        <ul>
+                            <li>Адаптация и запуск глобальной event-платформы.</li>
+                            <li>Увеличил выручку бара на <strong>+25%</strong> в дни мероприятий.</li>
+                            <li>Повысил вовлеченность гостей на <strong>+23%</strong>.</li>
+                        </ul>
+                    </div>
+                    <div class="project-card">
+                        <div class="icon"><i class="fa-solid fa-recycle"></i></div>
+                        <h4>Программа Лояльности</h4>
+                        <ul>
+                            <li>Разработка win-win инициативы "Баллы за отказ от уборки".</li>
+                            <li>Снизил операционные издержки на <strong>14%</strong>.</li>
+                            <li>Повысил вовлеченность в программу лояльности на <strong>+9%</strong>.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="main-section">
+                 <h2 class="main-title"><i class="fa-solid fa-briefcase"></i>Опыт Работы</h2>
+                 <div class="experience-item">
+                     <h3 class="job-title">Маркетолог-консультант / Бренд-стратег</h3>
+                     <p class="job-meta">Проектная работа | Июль 2024 — Настоящее время</p>
+                     <ul class="job-duties">
+                         <li>Разработка GTM-стратегий для клиентов из fashion, HoReCa и FMCG.</li>
+                         <li>Создание брендов "с нуля": от аналитики и позиционирования до айдентики.</li>
+                         <li>Антикризисное управление и репозиционирование существующих брендов.</li>
+                     </ul>
+                 </div>
+                 <div class="experience-item">
+                     <h3 class="job-title">Менеджер по маркетингу и e-commerce</h3>
+                     <p class="job-meta">Accor (Novotel, Adagio, ibis) | Февраль 2023 — Август 2024</p>
+                     <ul class="job-duties">
+                         <li>Руководил маркетингом, PR и e-commerce для гостиничного кластера (3 бренда).</li>
+                         <li>Внедрил систему сквозной аналитики, повысив ROMI на 27%.</li>
+                         <li>Разработал и запустил ряд успешных бренд-активаций и программ лояльности.</li>
+                     </ul>
+                 </div>
+                 <div class="experience-item">
+                     <h3 class="job-title">Коммуникационный (PR) менеджер</h3>
+                     <p class="job-meta">R.S.V.P Communications Agency | Декабрь 2021 — Февраль 2023</p>
+                     <ul class="job-duties">
+                         <li>Вел медиа-поддержку портфеля fashion & lifestyle брендов (Converse, Levi’s, UNIQLO).</li>
+                         <li>Обеспечил более 200 бесплатных (FOC) публикаций в ключевых медиа (Vogue, GQ, Esquire).</li>
+                         <li>Организовал "под ключ" более 15 мероприятий, включая пресс-дни и спецпроекты.</li>
+                     </ul>
+                 </div>
+                 <div class="experience-item">
+                     <h3 class="job-title">Ранний карьерный путь в сегменте люкс</h3>
+                     <p class="job-meta">Four Seasons, The Ritz-Carlton, Bottega Veneta | 2014 — 2021</p>
+                     <ul class="job-duties">
+                         <li>Прошел путь до руководителя (F&B Supervisor), управлял командой из 17 человек.</li>
+                         <li>Внедрял стандарты сервиса LQA & Forbes Travel Guide и отвечал за выполнение KPI.</li>
+                         <li>Развил глубокое понимание психологии люксового потребителя.</li>
+                     </ul>
+                 </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.getElementById('download-pdf-btn').addEventListener('click', () => {
+            const element = document.getElementById('resume-to-export');
+            const btn = document.getElementById('download-pdf-btn');
+            
+            // Временно скрыть кнопку, чтобы она не попала в PDF
+            btn.style.display = 'none';
+
+            const opt = {
+                margin:       [0, 0, 0, 0],
+                filename:     'Resume_Anton_Ryaso v.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2, useCORS: true, backgroundColor: null }, // backgroundColor: null для сохранения прозрачности
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            // Создаем PDF, затем показываем кнопку обратно
+            html2pdf().from(element).set(opt).save().then(() => {
+                btn.style.display = 'flex';
+            });
+        });
+    </script>
+</body>
+</html>
